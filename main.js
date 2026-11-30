@@ -13,7 +13,7 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true 
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x0a0f1e, 0.022);
+
 const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 400);
 camera.position.set(0, 3, 22);
 
@@ -29,29 +29,15 @@ function glowTexture() {
 }
 const sprite = glowTexture();
 
-// Starfield
-const STARS = isTouch ? 2500 : 6000;
-const starGeo = new THREE.BufferGeometry();
-{
-  const p = new Float32Array(STARS * 3);
-  for (let i = 0; i < STARS; i++) {
-    const r = 60 + Math.random() * 140, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
-    p[i * 3] = r * Math.sin(ph) * Math.cos(th); p[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th); p[i * 3 + 2] = r * Math.cos(ph);
-  }
-  starGeo.setAttribute('position', new THREE.BufferAttribute(p, 3));
-}
-const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ size: 0.5, map: sprite, color: 0xcfd8ff, transparent: true, opacity: .45, depthWrite: false, blending: THREE.AdditiveBlending }));
-scene.add(stars);
-
 // Floating wireframe crystal ("god eye")
 const crystal = new THREE.Group();
-const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(2.2, 1), new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: .3 }));
-const ico2 = new THREE.Mesh(new THREE.IcosahedronGeometry(1.3, 0), new THREE.MeshBasicMaterial({ color: 0x818cf8, wireframe: true, transparent: true, opacity: .45 }));
+const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(2.2, 1), new THREE.MeshBasicMaterial({ color: 0x0e6ba8, wireframe: true, transparent: true, opacity: .55 }));
+const ico2 = new THREE.Mesh(new THREE.IcosahedronGeometry(1.3, 0), new THREE.MeshBasicMaterial({ color: 0x001c55, wireframe: true, transparent: true, opacity: .7 }));
 const ringGeo = new THREE.TorusGeometry(3.4, 0.015, 8, 120);
-const ring1 = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0x6366f1, transparent: true, opacity: .5 }));
+const ring1 = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0x0a2472, transparent: true, opacity: .5 }));
 const ring2 = ring1.clone(); ring2.material = ring1.material.clone(); ring2.material.color.set(0x38bdf8); ring2.scale.setScalar(1.25);
 ring1.rotation.x = Math.PI / 2.4; ring2.rotation.y = Math.PI / 3;
-const coreGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: sprite, color: 0x6366f1, transparent: true, opacity: .4, blending: THREE.AdditiveBlending, depthWrite: false }));
+const coreGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: sprite, color: 0x38bdf8, transparent: true, opacity: .35, depthWrite: false }));
 coreGlow.scale.set(5, 5, 1);
 crystal.add(ico, ico2, ring1, ring2, coreGlow);
 crystal.position.set(7, 1.5, 4);
@@ -65,7 +51,7 @@ const dustGeo = new THREE.BufferGeometry();
   for (let i = 0; i < DUST; i++) { p[i * 3] = (Math.random() - .5) * 50; p[i * 3 + 1] = (Math.random() - .5) * 40; p[i * 3 + 2] = (Math.random() - .5) * 30; }
   dustGeo.setAttribute('position', new THREE.BufferAttribute(p, 3));
 }
-const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ size: 0.12, map: sprite, color: 0x7dd3fc, transparent: true, opacity: .2, depthWrite: false, blending: THREE.AdditiveBlending }));
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ size: 0.16, map: sprite, color: 0x0e6ba8, transparent: true, opacity: .25, depthWrite: false }));
 scene.add(dust);
 
 const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -85,16 +71,15 @@ function tick() {
   const max = document.documentElement.scrollHeight - innerHeight || 1;
   scrollT += (scrollY / max - scrollT) * .07;
 
-  stars.rotation.y = t * 0.005 + scrollT * .6;
   dust.rotation.y = t * 0.02; dust.position.y = scrollT * 8;
 
   ico.rotation.x = t * .25; ico.rotation.y = t * .3;
   ico2.rotation.x = -t * .5; ico2.rotation.z = t * .4;
   ring1.rotation.z = t * .6; ring2.rotation.x = t * .4;
   crystal.position.y = 1.5 + Math.sin(t * 1.2) * .3 + scrollT * 14;
-  coreGlow.material.opacity = (.3 + Math.sin(t * 2) * .1) * Math.max(0, 1 - scrollT * 8);
+  coreGlow.material.opacity = (.35 + Math.sin(t * 2) * .1) * Math.max(0, 1 - scrollT * 8);
   const fade = Math.max(0, 1 - scrollT * 8);
-  ico.material.opacity = .3 * fade; ico2.material.opacity = .45 * fade; ring1.material.opacity = ring2.material.opacity = .5 * fade;
+  ico.material.opacity = .55 * fade; ico2.material.opacity = .7 * fade; ring1.material.opacity = ring2.material.opacity = .5 * fade;
 
   camera.position.x = mouse.x * 1.6;
   camera.position.y = 3 - mouse.y * 1.2 - scrollT * 4;
@@ -223,7 +208,7 @@ function typeTerminal() {
 (function tagSphere() {
   const box = $('#tag-sphere');
   const words = ['Java', 'Spring Boot', 'Microservices', 'Kafka', 'Vert.x', 'Kubernetes', 'Docker', 'Jenkins', 'MySQL', 'Oracle', 'Hibernate', 'Spring MVC', 'REST', 'SOAP', 'JMS', 'Jersey', 'Angular', 'JavaScript', 'HTML/CSS', 'Git', 'JIRA', 'Linux', 'WebLogic', 'Tomcat', 'Multithreading', 'DSA', 'CI/CD', 'IntelliJ', 'C', 'SDLC'];
-  const colors = ['#00f0ff', '#b026ff', '#ff2e97', '#ffd166', '#e9e6ff'];
+  const colors = ['#001c55', '#0e6ba8', '#0a2472', '#2563eb', '#0284c7'];
   const n = words.length;
   const items = words.map((w, i) => {
     const el = document.createElement('span'); el.textContent = w; el.style.color = colors[i % colors.length]; box.appendChild(el);
@@ -265,6 +250,8 @@ addEventListener('scroll', () => {
   const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
   bar.style.width = (y / max) * 100 + '%';
   nav.classList.toggle('hide', y > lastY && y > 300 && !nav.classList.contains('open'));
+  nav.classList.toggle('scrolled', y > 20);
+  $('#to-top').classList.toggle('show', y > 600);
   lastY = y;
   const r = tl.getBoundingClientRect();
   fill.style.height = Math.max(0, Math.min(1, (innerHeight * .6 - r.top) / r.height)) * 100 + '%';
