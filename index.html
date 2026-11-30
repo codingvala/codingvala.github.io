@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paras Soni — Senior Software Developer</title>
+  <meta name="description" content="Paras Soni — Senior Software Developer with 7+ years in Java, Spring Boot, Microservices, Kafka and Kubernetes." />
+  <meta property="og:title" content="Paras Soni — Senior Software Developer" />
+  <meta property="og:description" content="7+ years building scalable Java / Spring Boot microservices." />
+  <meta name="theme-color" content="#05010f" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2300f0ff'/><stop offset='1' stop-color='%23b026ff'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%2305010f'/><text x='50' y='66' font-size='52' text-anchor='middle' font-family='Arial' font-weight='900' fill='url(%23g)'>PS</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="loader">
+    <div class="loader-core">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <span class="loader-text">PS</span>
+    </div>
+    <div class="loader-bar"><span id="loader-progress"></span></div>
+    <p class="loader-msg mono">initializing universe<span class="dots"></span></p>
+  </div>
+
+  <canvas id="universe"></canvas>
+  <div class="noise"></div>
+  <div class="vignette"></div>
+  <div id="cursor"></div><div id="cursor-ring"></div>
+  <div id="scroll-progress"></div>
+
+  <!-- Nav -->
+  <header id="nav">
+    <a href="#home" class="logo" data-magnetic><span class="grad">PS</span><span class="logo-dot"></span></a>
+    <nav>
+      <a href="#about" data-magnetic>About</a>
+      <a href="#skills" data-magnetic>Skills</a>
+      <a href="#experience" data-magnetic>Experience</a>
+      <a href="#projects" data-magnetic>Projects</a>
+      <a href="#contact" data-magnetic>Contact</a>
+    </nav>
+    <a href="Paras_Soni_Resume.pdf" download class="btn btn-ghost small" data-magnetic>Resume ↓</a>
+    <button id="menu-btn" aria-label="Menu"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow mono reveal"><span class="pulse"></span> Available for impactful work · Hyderabad, IN</p>
+        <h1 class="hero-title">
+          <span class="line"><span class="word scramble" data-text="PARAS">PARAS</span></span>
+          <span class="line"><span class="word scramble grad-anim" data-text="SONI">SONI</span></span>
+        </h1>
+        <p class="hero-role reveal">
+          <span class="mono">&gt;</span> <span id="typed"></span><span class="caret">|</span>
+        </p>
+        <p class="hero-sub reveal">7+ years engineering scalable <b>Java</b> &amp; <b>Spring Boot</b> microservices — from real-time <b>Kafka</b> streams powering 4G/5G charging to enterprise migrations for <b>BlackRock</b>.</p>
+        <div class="hero-cta reveal">
+          <a href="#experience" class="btn btn-primary" data-magnetic><span>Explore my journey</span></a>
+          <a href="#contact" class="btn btn-ghost" data-magnetic><span>Let's talk</span></a>
+        </div>
+        <div class="stats reveal">
+          <div class="stat"><b data-count="7">0</b><span>+</span><p>Years experience</p></div>
+          <div class="stat"><b data-count="4">0</b><p>Companies</p></div>
+          <div class="stat"><b data-count="45">0</b><span>%</span><p>Reliability boost</p></div>
+          <div class="stat"><b data-count="35">0</b><span>%</span><p>Throughput gain</p></div>
+        </div>
+      </div>
+      <div class="scroll-hint"><span class="mono">scroll</span><div class="mouse"><i></i></div></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+      <div class="marquee-track mono">
+        <span>JAVA</span><i>✦</i><span>SPRING BOOT</span><i>✦</i><span>MICROSERVICES</span><i>✦</i><span>APACHE KAFKA</span><i>✦</i><span>VERT.X</span><i>✦</i><span>KUBERNETES</span><i>✦</i><span>DOCKER</span><i>✦</i><span>JENKINS</span><i>✦</i><span>MYSQL</span><i>✦</i><span>ANGULAR</span><i>✦</i>
+        <span>JAVA</span><i>✦</i><span>SPRING BOOT</span><i>✦</i><span>MICROSERVICES</span><i>✦</i><span>APACHE KAFKA</span><i>✦</i><span>VERT.X</span><i>✦</i><span>KUBERNETES</span><i>✦</i><span>DOCKER</span><i>✦</i><span>JENKINS</span><i>✦</i><span>MYSQL</span><i>✦</i><span>ANGULAR</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="section-head reveal">
+        <span class="idx mono">01</span><h2>About <span class="grad">me</span></h2><div class="head-line"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="big">I architect <span class="hl">systems that scale</span> and pipelines that ship.</p>
+          <p>Senior Software Developer specializing in <b>Java, Spring Boot and microservices architecture</b>. I own the full SDLC — designing scalable systems, integrating enterprise platforms, and squeezing performance out of every layer.</p>
+          <p>I've built 4G/5G charging solutions at <b>Amdocs</b>, migrated mission-critical apps for <b>BlackRock</b>, shipped integrations for <b>BT</b> at Virtusa, and started my journey at <b>Paytm</b>. I love CI/CD automation, real-time data streaming, reactive systems, and giving back to open source.</p>
+          <div class="chips">
+            <span class="chip">🌍 English · Hindi</span>
+            <span class="chip">🎓 B.E. Computer Science</span>
+            <span class="chip">📍 Hyderabad</span>
+          </div>
+        </div>
+        <div class="about-card tilt reveal">
+          <div class="term">
+            <div class="term-bar"><i></i><i></i><i></i><span class="mono">paras@universe:~</span></div>
+            <pre class="mono" id="terminal"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="section-head reveal">
+        <span class="idx mono">02</span><h2>Tech <span class="grad">arsenal</span></h2><div class="head-line"></div>
+      </div>
+      <div class="skills-wrap">
+        <div class="sphere-box reveal">
+          <div id="tag-sphere"></div>
+          <p class="mono hint">drag / hover the sphere</p>
+        </div>
+        <div class="skill-cats">
+          <div class="cat glass tilt reveal"><h4><span class="ico">☕</span>Languages</h4><div class="tags"><span>Java</span><span>JavaScript</span><span>C</span><span>Data Structures</span><span>Multithreading</span></div></div>
+          <div class="cat glass tilt reveal"><h4><span class="ico">⚙️</span>Backend &amp; Frameworks</h4><div class="tags"><span>Spring Boot</span><span>Spring MVC</span><span>Hibernate</span><span>Microservices</span><span>Vert.x</span><span>Jersey</span><span>REST / SOAP</span><span>JMS</span></div></div>
+          <div class="cat glass tilt reveal"><h4><span class="ico">🎨</span>Frontend</h4><div class="tags"><span>Angular 8</span><span>AngularJS</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
+          <div class="cat glass tilt reveal"><h4><span class="ico">🚀</span>DevOps &amp; Streaming</h4><div class="tags"><span>Apache Kafka</span><span>Kubernetes</span><span>Docker</span><span>Jenkins</span><span>Git</span><span>JIRA</span></div></div>
+          <div class="cat glass tilt reveal"><h4><span class="ico">🗄️</span>Data &amp; Servers</h4><div class="tags"><span>MySQL</span><span>Oracle</span><span>Sybase → MySQL</span><span>Tomcat</span><span>WebLogic 12c</span></div></div>
+          <div class="cat glass tilt reveal"><h4><span class="ico">🧰</span>Tooling &amp; Platforms</h4><div class="tags"><span>IntelliJ</span><span>Eclipse</span><span>VS Code</span><span>Putty</span><span>MobaXterm</span><span>Linux</span><span>Windows</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="section-head reveal">
+        <span class="idx mono">03</span><h2>Career <span class="grad">timeline</span></h2><div class="head-line"></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-line"><span id="tl-fill"></span></div>
+
+        <article class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card glass tilt">
+            <div class="tl-top"><span class="tl-date mono">Jul 2025 — Present</span><span class="badge live">● Current</span></div>
+            <h3>Software Developer Advanced</h3>
+            <p class="tl-co">VlinkInfo · Hyderabad (Remote) · <span class="grad">Client: BlackRock</span></p>
+            <ul>
+              <li>Spearheaded migration of critical applications from <b>Sybase to MySQL</b> for BlackRock, ensuring data integrity, scalability and performance.</li>
+              <li>Redesigned complex SQL queries, stored procedures and schemas — cutting execution times.</li>
+              <li>Partnered with cross-functional teams to validate &amp; reconcile data for a near-zero-downtime cutover.</li>
+            </ul>
+            <div class="tags sm"><span>Java</span><span>Spring Boot</span><span>Microservices</span><span>MySQL</span></div>
+          </div>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card glass tilt">
+            <div class="tl-top"><span class="tl-date mono">Oct 2022 — Jul 2025</span></div>
+            <h3>Software Developer Advanced</h3>
+            <p class="tl-co">Amdocs · Pune</p>
+            <div class="metrics">
+              <div><b>30%</b><span>ops efficiency</span></div>
+              <div><b>35%</b><span>Kafka throughput</span></div>
+              <div><b>45%</b><span>deploy reliability</span></div>
+            </div>
+            <ul>
+              <li>Developed <b>4G/5G charging solutions</b> on Java, Spring Boot &amp; microservices.</li>
+              <li>Led integration of charging &amp; billing systems into a unified platform.</li>
+              <li>Integrated <b>Apache Kafka</b> for real-time streaming and <b>Vert.x</b> for reactive, event-driven services.</li>
+              <li>Built a reusable Spring Boot <b>feature-flag component</b>, reducing rollout complexity by 30%.</li>
+              <li>Established <b>Jenkins CI/CD</b>; L3 production support &amp; deployments on <b>Kubernetes</b>.</li>
+            </ul>
+            <div class="tags sm"><span>Java</span><span>Spring Boot</span><span>Kafka</span><span>Vert.x</span><span>Jenkins</span><span>Kubernetes</span></div>
+          </div>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card glass tilt">
+            <div class="tl-top"><span class="tl-date mono">Aug 2019 — Oct 2022</span></div>
+            <h3>Software Engineer</h3>
+            <p class="tl-co">Virtusa Consulting Services · Hyderabad · <span class="grad">Client: BT</span></p>
+            <ul>
+              <li>Built business logic with <b>Spring MVC</b> and JSON APIs with <b>Jersey</b>.</li>
+              <li>Designed REST/SOAP web services for seamless upstream &amp; downstream integration.</li>
+              <li>Implemented DAO layers, standalone exception handling and <b>JMS</b>-based XML exchange.</li>
+              <li>Integrated third-party SOAP services with robust UI validation.</li>
+            </ul>
+            <div class="tags sm"><span>Spring MVC</span><span>Jersey</span><span>REST/SOAP</span><span>JMS</span></div>
+          </div>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card glass tilt">
+            <div class="tl-top"><span class="tl-date mono">Mar 2018 — Sep 2018</span></div>
+            <h3>Software Developer</h3>
+            <p class="tl-co">Paytm (One97 Communications) · Jabalpur</p>
+            <div class="metrics">
+              <div><b>25%</b><span>app performance</span></div>
+              <div><b>20%</b><span>faster time-to-market</span></div>
+            </div>
+            <ul>
+              <li>Backend development with Java &amp; Spring Boot.</li>
+              <li>Shipped new features with cross-functional teams; thorough testing &amp; debugging.</li>
+            </ul>
+            <div class="tags sm"><span>Java</span><span>Spring Boot</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <div class="section-head reveal">
+        <span class="idx mono">04</span><h2>Featured <span class="grad">work</span></h2><div class="head-line"></div>
+      </div>
+      <div class="projects">
+        <div class="proj glass tilt reveal" data-glow>
+          <div class="proj-num mono">/01</div>
+          <h3>Openet</h3><p class="proj-co mono">@ Amdocs</p>
+          <p>Telecom charging platform for 4G/5G. Supercharged real-time data streaming with Apache Kafka and a reusable Spring Boot feature-flag framework.</p>
+          <div class="proj-metrics"><span><b>+35%</b> throughput</span><span><b>−30%</b> rollout complexity</span></div>
+          <div class="tags sm"><span>Kafka</span><span>Spring Boot</span><span>Vert.x</span><span>K8s</span></div>
+        </div>
+        <div class="proj glass tilt reveal" data-glow>
+          <div class="proj-num mono">/02</div>
+          <h3>NGWFMT</h3><p class="proj-co mono">@ BT · Virtusa</p>
+          <p>Next-gen workforce management for British Telecom. Spring MVC business logic, Jersey JSON APIs and REST/SOAP services improving interoperability.</p>
+          <div class="proj-metrics"><span><b>REST + SOAP</b> integrations</span><span><b>JMS</b> messaging</span></div>
+          <div class="tags sm"><span>Spring MVC</span><span>Jersey</span><span>JMS</span><span>Oracle</span></div>
+        </div>
+        <div class="proj glass tilt reveal" data-glow>
+          <div class="proj-num mono">/03</div>
+          <h3>Sybase → MySQL Migration</h3><p class="proj-co mono">@ BlackRock · VlinkInfo</p>
+          <p>Migration of critical financial applications with optimized schemas, stored procedures and rigorous data reconciliation for minimal downtime.</p>
+          <div class="proj-metrics"><span><b>Zero</b> data loss</span><span><b>Faster</b> queries</span></div>
+          <div class="tags sm"><span>MySQL</span><span>Java</span><span>Spring Boot</span></div>
+        </div>
+        <div class="proj glass tilt reveal os" data-glow>
+          <div class="proj-num mono">/04</div>
+          <h3>Open Source</h3><p class="proj-co mono">@ community</p>
+          <p>Enhanced metadata handling for improved service discovery. Implemented and merged <b>PRs #111 &amp; #114</b>, refining metadata support in service registration.</p>
+          <div class="proj-metrics"><span><b>2</b> merged PRs</span><span><b>Service</b> discovery</span></div>
+          <a class="proj-link" href="https://github.com/codingvala" target="_blank" rel="noopener">github.com/codingvala →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section">
+      <div class="section-head reveal">
+        <span class="idx mono">05</span><h2>Edu<span class="grad">cation</span></h2><div class="head-line"></div>
+      </div>
+      <div class="edu">
+        <div class="edu-card glass tilt reveal"><span class="mono yr">2014 — 2018</span><h4>B.E. Computer Science</h4><p>Global Group of Institutions · Jabalpur, MP</p></div>
+        <div class="edu-card glass tilt reveal"><span class="mono yr">2014</span><h4>12th Grade</h4><p>Saraswati Higher Secondary School · Katni, MP</p></div>
+        <div class="edu-card glass tilt reveal"><span class="mono yr">2012</span><h4>10th Grade</h4><p>Govt. Higher Secondary School · Dharwara, MP</p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <div class="contact-inner reveal">
+        <p class="mono eyebrow">06 · what's next?</p>
+        <h2 class="contact-title">Let's build something <span class="grad-anim">legendary.</span></h2>
+        <p class="contact-sub">Open to senior backend / microservices roles and interesting engineering challenges.</p>
+        <a href="mailto:parassoni590@gmail.com" class="mega-mail" data-magnetic>parassoni590@gmail.com</a>
+        <div class="socials">
+          <a href="https://github.com/codingvala" target="_blank" rel="noopener" class="soc" data-magnetic aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+          <a href="https://www.linkedin.com/in/paras-soni-915157137/" target="_blank" rel="noopener" class="soc" data-magnetic aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          <a href="tel:+917509654800" class="soc" data-magnetic aria-label="Phone"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg></a>
+          <a href="Paras_Soni_Resume.pdf" download class="soc" data-magnetic aria-label="Resume"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm-1 7V3.5L18.5 9H13ZM12 19l-4-4h2.5v-4h3v4H16l-4 4Z"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="mono">© <span id="yr"></span> Paras Soni · crafted with Three.js &amp; lots of ☕</p>
+    <a href="#home" class="mono to-top" data-magnetic>↑ back to orbit</a>
+  </footer>
+
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
